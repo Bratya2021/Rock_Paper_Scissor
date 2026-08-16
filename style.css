@@ -1,0 +1,196 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #0b0d1b;        /* Deep Space Black */
+    --card-bg: #1b1638;          /* Arcade Purple */
+    --accent-pink: #ff2a74;      /* Neon Pink */
+    --accent-cyan: #00f0ff;      /* Neon Cyan */
+    --text-color: #ffffff;
+}
+
+body {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path fill='%2300f0ff' stroke='%230d0e15' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M3 3l7 21 4-9 9-4L3 3z'/></svg>") 3 3, auto;
+    font-family: 'Press Start 2P', monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+button, 
+.option, 
+.play-btn {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 28 28'><path fill='%23ff0fff' stroke='%2300f0ff' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' d='M3 3l7 21 4-9 9-4L3 3z'/></svg>") 3 3, pointer !important;
+}
+
+/* Main Container */
+.container {
+    background: var(--card-bg);
+    border: 4px solid var(--accent-cyan);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+    border-radius: 16px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+}
+
+.container h3 {
+    font-size: 11px;
+    color: var(--text-color);
+    letter-spacing: 1px;
+}
+
+/* Computer Choice Area */
+.computer-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.computer-area p {
+    font-size: 10px;
+    color: var(--accent-cyan);
+}
+
+.comp-box {
+    width: 90px;
+    height: 90px;
+    background: #ffffff;
+    border: 4px solid var(--accent-cyan);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+}
+
+.comp-box img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+}
+
+/* Player Selection Box */
+.top {
+    background-color: #241d4a;
+    border: 2px solid var(--accent-pink);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(255, 42, 116, 0.2);
+}
+
+.option {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    background-color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.15s ease-in-out, background-color 0.15s;
+}
+
+.option:hover {
+    transform: scale(1.1);
+    background-color: #f0f0f0;
+}
+
+.option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.option img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Gaming Overlay Modal */
+.overlay-container {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay-container.active {
+    display: flex;
+}
+
+.overlay-content {
+    background: var(--card-bg);
+    border: 4px solid var(--accent-pink);
+    box-shadow: 0 0 30px rgba(255, 42, 116, 0.5);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    max-width: 320px;
+    width: 85%;
+}
+
+.overlay-content h2 {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.overlay-content p {
+    font-size: 12px;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.play-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 12px 20px;
+    background-color: var(--accent-cyan);
+    color: #0d0e15;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0099a8;
+    transition: transform 0.1s, background-color 0.1s;
+}
+
+.play-btn:hover {
+    background-color: #ffffff;
+    box-shadow: 0 4px 0 #cccccc;
+}
+
+.play-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #cccccc;
+}

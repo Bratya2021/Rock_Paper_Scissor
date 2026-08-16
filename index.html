@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/rock-paper-scissors.png"/>
+    <title>Rock Paper Scissor</title>
+    <!-- Pixel Font Import -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main Game Container -->
+    <div class="container">
+        <!-- Computer Choice Display (Carousel Area) -->
+        <div class="computer-area">
+            <p id="statusText">COMPUTER PICK:</p>
+            <div class="comp-box">
+                <img id="compImg" src="assets/Rock.png" alt="Computer Choice">
+            </div>
+        </div>
+        
+        <!-- Player Options -->
+        <h3>CHOOSE YOUR TURN</h3>
+        
+        <div class="top">
+            <button class="option" onclick="result('Rock')">
+                <img src="assets/Rock.png" alt="Rock">
+            </button>
+            <button class="option" onclick="result('Paper')">
+                <img src="assets/Paper.png" alt="Paper">
+            </button>
+            <button class="option" onclick="result('Scissor')">
+                <img src="assets/Scissor.png" alt="Scissor">
+            </button>
+        </div>
+    </div>
+
+    <!-- Retro Result Overlay Container -->
+    <div id="overlay" class="overlay-container">
+        <div class="overlay-content">
+            <h2 id="overlayTitle">GAME OVER</h2>
+            <p id="overlayMessage">YOU WON!!</p>
+            <button class="play-btn" onclick="toggleOverlay(clickSound)">PLAY AGAIN</button>
+        </div>
+    </div>
+
+<script>
+    const items = ['Rock', 'Paper', 'Scissor'];
+    // Initialize Audio Objects
+    const clickSound = new Audio('assets/click.mp3');
+    const shuffleSound = new Audio('assets/shuffle.mp3');
+    const winSound = new Audio('assets/win.mp3');
+    const loseSound = new Audio('assets/lose.mp3');
+    const tieSound = new Audio('assets/tie.mp3');
+
+    function result(userAns) {
+        // Play button click sound
+        clickSound.currentTime = 0.13; // Reset to start if clicked rapidly
+        clickSound.play();
+
+        // 1. Disable option buttons during shuffle
+        const buttons = document.querySelectorAll('.option');
+        buttons.forEach(btn => btn.disabled = true);
+
+        // 2. Pick computer choice & set status
+        const compAns = items[Math.floor(Math.random() * items.length)];
+        const compImg = document.getElementById('compImg');
+        const statusText = document.getElementById('statusText');
+        
+        statusText.textContent = "CHOOSING...";
+
+        let index = 0;
+        let counter = 0;
+        const totalShuffles = 20; // Number of switches before stopping
+
+        // 3. Carousel Shuffle Loop
+        const carousel = setInterval(() => {
+            index = (index + 1) % items.length;
+            compImg.src = `assets/${items[index]}.png`;
+            counter++;
+
+            // Play short tick sound on each image switch
+            // shuffleSound.currentTime = 0;
+            shuffleSound.play().catch(() => {}); // Catch browser autoplay restrictions
+
+            // 4. Stop shuffle on target count
+            if (counter >= totalShuffles) {
+                clearInterval(carousel);
+                
+                // Set final image & calculate winner
+                compImg.src = `assets/${compAns}.png`;
+                statusText.textContent = "COMPUTER PICK:";
+                determineWinner(userAns, compAns);
+
+                // Re-enable buttons
+                buttons.forEach(btn => btn.disabled = false);
+            }
+        }, 100);
+    }
+
+    function determineWinner(ans, compAns) {
+        const overlayMessage = document.getElementById('overlayMessage');
+        const overlayTitle = document.getElementById('overlayTitle');
+        let outcome = "";
+        let res = null;
+
+        if (ans === compAns) {
+            outcome = "IT'S A TIE!";
+            overlayTitle.style.color = "#ffbe0b"; // Yellow tie
+            res = tieSound;
+        } else if (
+            (ans === 'Rock' && compAns === 'Scissor') ||
+            (ans === 'Paper' && compAns === 'Rock') ||
+            (ans === 'Scissor' && compAns === 'Paper')
+        ) {
+            outcome = "YOU WIN!!";
+            overlayTitle.style.color = "#00f0ff"; // Cyan win
+            res = winSound;
+        } else {
+            outcome = "COMPUTER WINS!!";
+            overlayTitle.style.color = "#ff2a74"; // Neon pink lose
+            res = loseSound;
+        }
+
+        overlayMessage.textContent = outcome;
+
+        // Auto show overlay modal after short pause
+        setTimeout(() => {
+            toggleOverlay(res);
+        }, 400);
+    }
+
+    function toggleOverlay(value) {
+        const overlay = document.getElementById('overlay');
+        overlay.classList.toggle('active');
+        
+        value.currentTime = 0.13; // Reset to start if clicked rapidly
+        value.play();
+        // Reload page when closing the modal to start fresh
+        if (!overlay.classList.contains('active')) {
+            setTimeout(() => {
+                window.location.reload();
+            }, 150);
+        }
+    }
+</script>
+</body>
+</html>
